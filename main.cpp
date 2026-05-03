@@ -5,6 +5,7 @@
 #include "jobdescription.h"
 #include <iostream>
 #include <string>
+#include "employee.h"
 using namespace std;
 int main()
 {
