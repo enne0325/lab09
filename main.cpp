@@ -11,8 +11,7 @@ int main() {
 
     Employee emp("Bat-Erdene", "123-456", 30, "E001", "Developer", startDate, &dev);
     emp.addJobDescription(&jd1);
-    emp.addJobDescription(&jd2);p 
-
+    emp.addJobDescription(&jd2);
     tm anniversary = {};
     anniversary.tm_year = 120;
     anniversary.tm_mon  = 5;
