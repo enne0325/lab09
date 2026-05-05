@@ -1,18 +1,21 @@
 #ifndef CHILD_H
 #define CHILD_H
-#include <iostream>
-#include <string>
 #include "person.h"
-using namespace std;
 class Child : public Person {
+private:
+    std::string favoriteToy;
 public:
-    string favToy;
-    Child(string n = "", int a = 0, string t = "")
-        : Person(n, a), favToy(t) {}
-    void print() override {
-        cout << "Child -> ";
+    Child(const std::string& name = "", const std::string& ssNum = "",
+          int age = 0, const std::string& favoriteToy = "")
+        : Person(name, ssNum, age), favoriteToy(favoriteToy) {}
+
+    std::string getFavoriteToy() const { return favoriteToy; }
+    void setFavoriteToy(const std::string& toy) { favoriteToy = toy; }
+
+    void print() const override {
         Person::print();
-        cout << "Favorite Toy: " << favToy << endl;
+        std::cout << "Favorite Toy: " << favoriteToy << std::endl;
     }
 };
-#endif
+
+#endif // CHILD_H

@@ -1,19 +1,27 @@
 #ifndef SPOUSE_H
 #define SPOUSE_H
-#include <iostream>
-#include <string>
 #include "person.h"
-using namespace std;
+#include <ctime>
+
 class Spouse : public Person {
+private:
+    std::tm anniversaryDate;
+
 public:
-    string annDate;
-    Spouse(string n = "", int a = 0, string d = "")
-        : Person(n, a), annDate(d) {}
-    void print() override {
-        cout << "Spouse -> ";
+    Spouse(const std::string& name, const std::string& ssNum,
+       int age, std::tm anniversaryDate)
+        : Person(name, ssNum, age), anniversaryDate(anniversaryDate) {}
+
+    std::tm getAnniversaryDate() const { return anniversaryDate; }
+    void setAnniversaryDate(const std::tm& date) { anniversaryDate = date; }
+
+    void print() const override {
         Person::print();
-        cout << "Anniversary: " << annDate << endl;
+        std::cout << "Anniversary: "
+                  << (anniversaryDate.tm_year + 1900) << "-"
+                  << (anniversaryDate.tm_mon + 1) << "-"
+                  << anniversaryDate.tm_mday << std::endl;
     }
 };
 
-#endif
+#endif // SPOUSE_H

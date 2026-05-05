@@ -1,24 +1,34 @@
 #ifndef PERSON_H
 #define PERSON_H
 
-#include <iostream>
 #include <string>
-using namespace std;
+#include <iostream>
 
 class Person {
-protected:
-    string name;
+private:
+    std::string name;
+    std::string ssNum;
     int age;
 
 public:
-    Person(string n = "", int a = 0) {
-        name = n;
-        age = a;
-    }
+    Person(const std::string& name = "", const std::string& ssNum = "", int age = 0)
+        : name(name), ssNum(ssNum), age(age) {}
 
-    virtual void print() {
-        cout << "Name: " << name << ", Age: " << age << endl;
+    virtual ~Person() {}
+
+    std::string getName() const { return name; }
+    std::string getSSNum() const { return ssNum; }
+    int getAge() const { return age; }
+
+    void setName(const std::string& n) { name = n; }
+    void setSSNum(const std::string& s) { ssNum = s; }
+    void setAge(int a) { age = a; }
+
+    virtual void print() const {
+        std::cout << "Name: " << name
+                  << ", SSNum: " << ssNum
+                  << ", Age: " << age << std::endl;
     }
 };
 
-#endif
+#endif // PERSON_H

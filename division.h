@@ -1,14 +1,20 @@
 #ifndef DIVISION_H
 #define DIVISION_H
-#include <iostream>
 #include <string>
-using namespace std;
-class Division {
+#include <iostream>
+class Division 
+{
+private:
+    std::string divisionName;
 public:
-    string name;
-    Division(string n = "") : name(n) {}
-    void print() {
-        cout << "Division: " << name << endl;
+    Division(const std::string& divisionName = "")
+        : divisionName(divisionName) {}
+
+    std::string getDivisionName() const { return divisionName; }
+    void setDivisionName(const std::string& name) { divisionName = name; }
+
+    void print() const {
+        std::cout << "Division: " << divisionName << std::endl;
     }
 };
-#endif
+#endif 
